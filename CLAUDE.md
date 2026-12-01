@@ -39,6 +39,9 @@ Kanban für die Produktionsplanung. Läuft produktiv auf einem Firmen-Pi neben d
   Neustart ohne Reboot: `~/bin/kiosk-neustart.sh` (liegt ebenfalls nicht im Repo, auch per SSH). Es beendet
   kiosk.sh und Chromium und startet `DISPLAY=:0 setsid nohup ~/bin/kiosk.sh` neu. Inhalt und Wiederherstellung:
   `docs/PI-NEU-AUFSETZEN.md` im MDS-Repo, Phase C, Punkt 9.
+- Kiosk-Clients: Weitere Pis ohne eigene Task-App zeigen eine Abteilungsansicht des Servers am Fernseher
+  (seit 01.12.2026 die Dreh-Abteilung, Pi 4, Hochformat). Gleiche Skripte wie am Server, nur `APP_PATH`,
+  `MAX_WAIT=0` und `SCALE` angepasst, dazu eine `xrandr`-Zeile im Autostart. Einrichtung: `docs/kiosk-client.md`.
 - Nacht-Backup: `scripts/backup.sh` per root-Crontab um 02:15, nutzt das restic-Repository des MDS mit Host-Namen `taskapp`.
   Einrichtung und Wiederherstellung: `docs/deploy_main.md`.
 - Im Repo auf dem Pi liegen alte git-Stashes. Nicht ungefragt löschen.
